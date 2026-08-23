@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title> Docify &amp; Version Verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<script src="vendor/pdf.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-name">Docify</span>
+    </div>
+    <p class="brand-sub">Document Transfer & Verification System</p>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="send">
+        <span class="nav-index">01</span> Send document
+      </button>
+      <button class="nav-item" data-view="inbox">
+        <span class="nav-index">02</span> Inbox
+      </button>
+      <button class="nav-item" data-view="chain">
+        <span class="nav-index">03</span> Chain audit
+      </button>
+    </nav>
+
+    <div class="user-switch">
+      <label>Signed in as</label>
+      <select id="userSelect"></select>
+      <p class="user-key" id="userKeyDisplay"></p>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <!-- SEND VIEW -->
+    <section class="view" id="view-send">
+      <header class="view-head">
+        <h1>Send a document</h1>
+      </header>
+
+      <form id="sendForm" class="panel form-panel">
+        <div class="field">
+          <label>Recipient</label>
+          <select id="receiverSelect" name="receiver"></select>
+        </div>
+        <div class="field">
+          <label>Document (PDF)</label>
+          <input type="file" id="sendFile" name="file" accept="application/pdf" required />
+        </div>
+        <button type="submit" class="btn-primary">Send document</button>
+      </form>
+
+      <div class="panel result-panel hidden" id="sendResult">
+        <h3>Delivered</h3>
+        <dl class="kv">
+          <dt>Message ID</dt><dd id="sr-id"></dd>
+          <dt>Root hash</dt><dd class="mono" id="sr-root"></dd>
+          <dt>Chunks</dt><dd id="sr-chunks"></dd>
+          <dt>File size</dt><dd id="sr-size"></dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- INBOX VIEW -->
+    <section class="view hidden" id="view-inbox">
+      <header class="view-head">
+        <h1>Inbox</h1>
+      </header>
+
+      <div class="inbox-layout">
+        <div class="panel inbox-list" id="inboxList">
+          <p class="empty-state">No messages yet.</p>
+        </div>
+
+        <div class="panel message-detail hidden" id="messageDetail">
+          <h3 id="md-filename">—</h3>
+          <dl class="kv">
+            <dt>From</dt><dd id="md-sender"></dd>
+            <dt>Root hash</dt><dd class="mono" id="md-root"></dd>
+            <dt>Chunks</dt><dd id="md-chunks"></dd>
+            <dt>File size</dt><dd id="md-size"></dd>
+          </dl>
+
+          <div class="detail-actions">
+            <button class="btn-secondary" id="downloadOriginalBtn">Download originally sent</button>
+            <button class="btn-secondary" id="tamperDemoBtn">Generate a tampered Version</button>
+          </div>
+
+          <div class="verify-box">
+            <label>Upload the file received</label>
+            <input type="file" id="verifyFile" accept="application/pdf" />
+            <button class="btn-primary" id="verifyBtn">Verify received document</button>
+          </div>
+
+          <div class="verify-result hidden" id="verifyResult"></div>
+        </div>
+      </div>
+
+      <div class="pdf-preview-section hidden" id="pdfPreviewSection">
+        <div class="pdf-preview-grid" id="pdfPreviewGrid"></div>
+      </div>
+    </section>
+
+    <!-- CHAIN AUDIT VIEW -->
+    <section class="view hidden" id="view-chain">
+      <header class="view-head">
+        <h1>Chain audit</h1>
+      </header>
+
+      <div class="panel">
+        <div class="chain-actions">
+          <button class="btn-primary" id="verifyChainBtn">Verify chain integrity</button>
+        </div>
+        <div id="chainStatus" class="chain-status"></div>
+        <table class="chain-table" id="chainTable">
+          <thead>
+            <tr><th>#</th><th>Sender</th><th>Receiver</th><th>Document</th><th>Link</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="panel demo-danger">
+        <h3>Demo Attack</h3>
+        <div class="chain-corrupt-controls">
+          <select id="corruptMsgSelect"></select>
+          <button class="btn-danger" id="corruptBtn">Corrupt this record</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
